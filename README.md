@@ -4,12 +4,12 @@
 선택마다 시간선이 갈라지고, 플레이어는 어느 가지든 이어가거나 과거로 돌아가 새 가지를 칠 수 있다.
 진행은 가지가 아니라 **관리자의 기억**에 쌓이고, 다른 인생에서 알아낸 것을 **데자뷔로 심어** 고정점을 깬다.
 
-## 현재 단계: 1장 시제품 완성, 2장 설계 시작 (2026-12-11)
+## 현재 단계: 1·2장 시제품 (2026-12-11)
 
 | 문서 | 내용 |
 | :--- | :--- |
 | [docs/00-concept-v0.md](docs/00-concept-v0.md) | 콘셉트 초안 — 확정 사항(✅)과 열린 질문(❓) |
-| [prototype/](prototype/) | 1장 웹 시제품 — 나무·수첩·데자뷔 심기. 실행·시험 방법은 prototype/README.md |
+| [prototype/](prototype/) | 1·2장 웹 시제품 — 나무·수첩·데자뷔 심기, 2장은 지워진 가지. 실행·시험 방법은 prototype/README.md |
 | [docs/01-chapter1-script.md](docs/01-chapter1-script.md) | 1장 「한서진, 34세에 사라지다」 대본 초안 — 장면, 단서 14개, 진실 조각 4개, 데자뷔 표, 엔딩 6개 |
 | [docs/02-chapter2-outline.md](docs/02-chapter2-outline.md) | 2장 「관-07」 골격과 결정 기록 |
 | [docs/02-chapter2-script.md](docs/02-chapter2-script.md) | 2장 「관-07」 대본 초안 — 지워진 가지, 단서 14개, 진실 조각 4개, 엔딩 7개 |

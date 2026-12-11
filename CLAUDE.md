@@ -7,5 +7,5 @@
 - 답이 정해지면 `docs/00-concept-v0.md`에서 해당 항목을 ✅로 바꾸고, `README.md`의 확정 목록도 같이 고친다.
 - 현재 단계는 **1장 시제품**이다(2026-12-11 비오님 승인). 코드는 `prototype/`에만 쓰고, 그 밖의 새 코드는 비오님 승인 후에 쓴다.
 - 코드 변경은 `cd prototype && npm test`가 통과한 뒤 커밋한다. 시험을 못 돌리면 커밋 전에 알린다. 작업은 브랜치로, main 합치기는 비오님 확인 후.
-- 대본(`docs/01-chapter1-script.md`)을 고치면 `prototype/data.js`도 같이 고친다.
+- 대본을 고치면 데이터도 같이 고친다: `docs/01-chapter1-script.md` → `prototype/data.js`, `docs/02-chapter2-script.md` → `prototype/data2.js`.
 - 기존 `simbio11/gajichigi`(게임 진화 엔진)와는 별개 프로젝트다. 문서를 섞지 않는다.

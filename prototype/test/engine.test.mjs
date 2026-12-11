@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../engine.js';
-import { CLUES, CLUE_ORDER, FRAGMENTS, ENDINGS, ENDING_ORDER, STEPS } from '../data.js';
+import { makeEngine } from '../engine.js';
+import { CH1, CLUES, CLUE_ORDER, FRAGMENTS, ENDINGS, ENDING_ORDER, STEPS } from '../data.js';
+
+const G = makeEngine(CH1);
 
 // 인생 하나를 끝까지 산다. picks: { major, jia, job, breaker, final } 중 필요한 것
 function live(state, start, prefix, plant, picks) {
@@ -153,7 +155,7 @@ test('나무: 갈림길별로 묶이고 차단기 가지는 따로 표시된다'
   const n29 = eng.children[0].children;
   assert.equal(eng.children[0].node, 'n29');
   assert.equal(n29.length, 2, '수락, 수락+차단기');
-  assert.ok(n29.some((c) => c.via.breaker));
+  assert.ok(n29.some((c) => c.via.sub === 'breaker'));
   assert.equal(n29[0].node, 'n34');
 });
 

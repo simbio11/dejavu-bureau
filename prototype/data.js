@@ -171,3 +171,52 @@ export const HINTS = {
   none: '프롤로그의 의뢰서를 열일곱 살 서진한테 심어 봐. 결과는 장담 못 해.',
   done: '다 봤네. 2장 서류철은 아직 안 왔어.',
 };
+
+// ---------- 1장 묶음: 엔진(makeEngine)이 읽는 장 정보 ----------
+export const CH1 = {
+  id: 'ch1',
+  number: 1,
+  title: '한서진, 34세에 사라지다',
+  birthYear: 1992,
+  PROLOGUE, NODES, CHOICE_LABELS, STEPS, FLINCH_TEXT, PLANT_EFFECTS, CLUES, CLUE_ORDER, FRAGMENTS, TRUTH,
+  ENDINGS, ENDING_ORDER, LINES, HINTS, COMPARE_LINE,
+  nodeOrder: ['n17', 'n24', 'n29', 'n34'],
+  pathKeys: ['major', 'jia', 'job'],
+  subKeys: { job: 'breaker' },
+  subLabels: { breaker: '차단기' },
+  firstPlant: { clue: 'K', line: 'firstPlant' },
+  context(c) {
+    return { ...c, happy: c.major === 'eng' && c.jia === 'confess' && c.job === 'accept' };
+  },
+  endingOf(life, { plantIs }) {
+    const c = life.choices;
+    if (c.major === 'none') return 'E0';
+    if (c.final === 'stay') return 'E4';
+    if (c.final === 'call') return 'E3';
+    if (c.final === 'cross') return 'E5';
+    if (c.final === 'up') return 'E1';
+    if (plantIs(life, { node: 'n34', item: 'F4' }) && c.jia === 'silent') return 'E3b';
+    if (c.breaker === 'yes') return 'E2';
+    return 'E1';
+  },
+  endingClue(life, ending) {
+    return ending === 'E1' && life.choices.jia === 'confess' ? 'B' : null;
+  },
+  hint(state, { has, seen }) {
+    if (!has('J') || !has('E')) return 'art';
+    if (!has('D')) return 'eng';
+    if (!has('F')) return 'silent';
+    if (!has('B')) return 'confess';
+    if (!has('A')) return 'decline';
+    if (!has('H') || !has('L')) return 'accept';
+    if (!has('G')) return 'doyun';
+    if (state.plantsMade === 0) return 'plant';
+    if (!has('I')) return 'fire';
+    if (!seen('E4')) return 'final';
+    if (!seen('E5')) return has('N') ? 'lonely' : 'happy';
+    if (!seen('E3')) return 'call';
+    if (!seen('E3b')) return 'alone';
+    if (!seen('E0')) return 'none';
+    return null;
+  },
+};

@@ -151,3 +151,9 @@ h2:first-child { margin-top: 0; }
 .cmp .age { padding: 8px 6px; color: var(--dim); font-size: 12px; }
 .cmp .c { padding: 8px; border-left: 1px solid var(--line); line-height: 1.4; }
 .cmp .r.end { font-weight: 600; }
+
+/* 2장: 지워진 가지 */
+.btn.erased { background: #0b0c10; color: #0b0c10; border: 1px solid #000; letter-spacing: -2px; opacity: 1; cursor: not-allowed; }
+.erased-row { margin: 6px 0 6px 4px; padding: 6px 10px; border-radius: 8px; background: #0b0c10; color: #3a3e4c; font-size: 13px; letter-spacing: -1px; }
+.erased-row.open { background: transparent; color: var(--accent); border: 1px dashed var(--accent); letter-spacing: 0; }
+.stats .btn.small { margin-top: 4px; padding: 4px 10px; font-size: 13px; }

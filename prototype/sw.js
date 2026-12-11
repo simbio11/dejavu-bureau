@@ -1,8 +1,8 @@
 // 오프라인용. 앱 파일을 한 번 받아 두고, 그다음부터는 받아 둔 것부터 보여 준다.
 // 파일을 바꾸면 VERSION을 올려야 폰에 새 버전이 들어간다.
-const VERSION = 'ch1-v2';
+const VERSION = 'ch2-v1';
 const FILES = [
-  './', './index.html', './style.css', './app.js', './engine.js', './data.js', './manifest.webmanifest',
+  './', './index.html', './style.css', './app.js', './engine.js', './data.js', './data2.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png',
 ];
 
