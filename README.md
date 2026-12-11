@@ -11,7 +11,8 @@
 | [docs/00-concept-v0.md](docs/00-concept-v0.md) | 콘셉트 초안 — 확정 사항(✅)과 열린 질문(❓) |
 | [prototype/](prototype/) | 1장 웹 시제품 — 나무·수첩·데자뷔 심기. 실행·시험 방법은 prototype/README.md |
 | [docs/01-chapter1-script.md](docs/01-chapter1-script.md) | 1장 「한서진, 34세에 사라지다」 대본 초안 — 장면, 단서 14개, 진실 조각 4개, 데자뷔 표, 엔딩 6개 |
-| [docs/02-chapter2-outline.md](docs/02-chapter2-outline.md) | 2장 「관-07」 골격 초안 — 열린 질문 두 개를 추천안 기준으로 채움 |
+| [docs/02-chapter2-outline.md](docs/02-chapter2-outline.md) | 2장 「관-07」 골격과 결정 기록 |
+| [docs/02-chapter2-script.md](docs/02-chapter2-script.md) | 2장 「관-07」 대본 초안 — 지워진 가지, 단서 14개, 진실 조각 4개, 엔딩 7개 |
 
 ## 지금까지 확정 (2026-10-10)
 
@@ -27,6 +28,8 @@
 - 콘텐츠: 사건·단서·진실은 손으로 쓰고, 소소한 장면만 조건 카드. 첫 버전 AI 문장 생성 없음
 - 1장 그림 없는 웹 시제품 만들기 승인
 - 2장 주인공: 관-07의 인생
+- 관-07의 정체: 고정점에서 불려 온 사람 (정해온, 1999년 마지막 밤 세움빌딩 3층)
+- 2장 새 장치: 지워진 가지
 
 ## 역할
 
