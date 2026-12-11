@@ -156,3 +156,81 @@ test('나무: 갈림길별로 묶이고 차단기 가지는 따로 표시된다'
   assert.ok(n29.some((c) => c.via.breaker));
   assert.equal(n29[0].node, 'n34');
 });
+
+test('나란히 보기: 같은 나이끼리 맞추고 다른 줄을 표시한다', () => {
+  let s = live(start(), 'n17', {}, null, { major: 'eng', jia: 'confess', job: 'accept' });
+  s = live(s, 'n17', {}, null, { major: 'art', jia: 'silent', job: 'decline' });
+  const [a, b] = s.lives;
+  const cmp = G.compareLives(a, b);
+  const at = (age) => cmp.rows.find((r) => r.age === age);
+  assert.deepEqual(at(17).a, ['이과 공대반']);
+  assert.deepEqual(at(17).b, ['미대 화실', '꿈속 도장 관-07']);
+  assert.equal(at(17).same, false);
+  assert.deepEqual(at(29).a, ['세움전자로 이직', '생일 밤 화재, 구조됨']);
+  assert.deepEqual(at(34).a, ['지아·도윤과 생일 저녁']);
+  assert.equal(cmp.a.ending, 'E1');
+  assert.equal(cmp.b.ending, 'E1');
+  const ages = cmp.rows.map((r) => r.age);
+  assert.deepEqual(ages, [...ages].sort((x, y) => x - y), '나이 순');
+  // 같은 인생끼리는 모든 줄이 같다
+  assert.ok(G.compareLives(a, a).rows.every((r) => r.same));
+});
+
+test('나란히 보기: 진행 중인 인생은 본 데까지만 줄인다', () => {
+  let s = G.startLife(start());
+  s = G.skip(s);
+  s = G.choose(s, 'art');
+  const rows = G.lifeRows(G.currentLife(s)).rows;
+  assert.deepEqual(Object.keys(rows).map(Number), [17]);
+  assert.deepEqual(rows[17], ['미대 화실']);
+});
+
+test('힌트: 진행에 맞춰 반 관리관의 한마디가 바뀐다', () => {
+  let s = start();
+  assert.equal(G.hint(s), 'firstLife');
+  s = live(s, 'n17', {}, null, { major: 'eng', jia: 'confess', job: 'accept' });
+  assert.equal(G.hint(s), 'art');
+  s = live(s, 'n17', {}, null, { major: 'art', jia: 'silent', job: 'decline' });
+  assert.equal(G.hint(s), 'connect', 'A·B·C를 이미 가짐');
+  s = G.connect(s, ['A', 'B', 'C']).state;
+  s = G.connect(s, ['D', 'E', 'F']).state;
+  assert.equal(G.hint(s), 'doyun');
+  s = live(s, 'n29', { major: 'eng', jia: 'confess' }, null, { job: 'decline' });
+  assert.equal(G.hint(s), 'plant');
+  s = live(s, 'n29', { major: 'eng', jia: 'confess' }, 'A', { job: 'accept', breaker: 'yes' });
+  assert.equal(ending(s), 'E2');
+  assert.equal(G.hint(s), 'connect', 'G·H·I와 J·K·L');
+  s = G.connect(s, ['G', 'H', 'I']).state;
+  s = G.connect(s, ['J', 'K', 'L']).state;
+  assert.equal(G.hint(s), 'final');
+  s = live(s, 'n34', { major: 'eng', jia: 'confess', job: 'accept' }, 'F4', { final: 'stay' });
+  assert.equal(ending(s), 'E4');
+  assert.equal(G.hint(s), 'lonely', 'N은 첫 인생에서 이미 봄');
+});
+
+test('힌트: 고르는 열쇠는 모두 대사가 있고, 다 보면 done', async () => {
+  const { HINTS } = await import('../data.js');
+  const full = { ...G.newState(), prologueSeen: true, clues: [...CLUE_ORDER], fragments: Object.keys(FRAGMENTS), plantsMade: 3, lives: [{ ending: 'E1' }] };
+  const cases = [];
+  for (let i = 0; i <= ENDING_ORDER.length; i++) {
+    const endings = ['E1', 'E2', 'E4', 'E5', 'E3', 'E3b', 'E0'].slice(0, i);
+    cases.push({ ...full, endings });
+    cases.push({ ...full, endings, clues: full.clues.filter((c) => c !== 'N') });
+  }
+  for (const missing of CLUE_ORDER) cases.push({ ...full, endings: [], fragments: [], clues: full.clues.filter((c) => c !== missing) });
+  cases.push({ ...full, endings: [], fragments: [], plantsMade: 0, clues: full.clues.filter((c) => c !== 'I' && c !== 'K') });
+  cases.push(G.finishPrologue(G.newState()));
+  const keys = new Set(cases.map((c) => G.hint(c)));
+  for (const k of keys) assert.ok(HINTS[k], '대사 없음: ' + k);
+  assert.equal(G.hint({ ...full, endings: [...ENDING_ORDER] }), 'done');
+});
+
+test('오프라인 목록: sw.js가 받아 두는 파일이 모두 있다', async () => {
+  const { readFile, access } = await import('node:fs/promises');
+  const src = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
+  const files = [...src.matchAll(/'\.\/([^']*)'/g)].map((m) => m[1]).filter(Boolean);
+  assert.ok(files.length >= 8);
+  for (const f of files) await access(new URL('../' + f, import.meta.url));
+  const manifest = JSON.parse(await readFile(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
+  for (const i of manifest.icons) assert.ok(files.includes(i.src), '오프라인 목록에 없는 아이콘: ' + i.src);
+});

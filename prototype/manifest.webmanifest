@@ -1,0 +1,17 @@
+{
+  "name": "데자뷔 관리국 · 1장",
+  "short_name": "데자뷔 관리국",
+  "description": "한 사람의 인생이 선택마다 갈라지는 시간선 미스터리. 1장 시제품.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14161c",
+  "theme_color": "#14161c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

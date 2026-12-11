@@ -31,50 +31,50 @@ export const CHOICE_LABELS = {
 export const STEPS = [
   { id: 'c17_0', type: 'card', node: 'n17', year: 2009, lines: ['2009년 10월 10일. 서진의 열일곱 번째 생일. 지아가 편의점 케이크에 초를 하나만 꽂아 왔다.', ['지아', '소원 빌어. 근데 진로 상담 종이부터 써. 내일까지래.']], clue: 'C' },
   { id: 'c17_q', type: 'card', plantOnly: { node: 'n17', item: 'Q' }, lines: ['그날 밤 서진은 꿈을 꾼다. 누가 귓가에서 말한다. "너 서른넷에 사라져." 깨어나서도 그 목소리가 남아 있다.'] },
-  { id: 'g17', type: 'gate', node: 'n17', key: 'major', lines: ['담임이 내민 종이. 미대 입시를 하려면 이번 주에 화실에 등록해야 한다. 아니면 내년부터 이과 공대반이다. 서진은 연필을 오래 쥐고 있다.'],
-    options: [{ label: '화실에 등록한다', value: 'art' }, { label: '이과반에 이름을 쓴다', value: 'eng' }],
-    plantOptions: { Q: [{ label: '아무것도 못 고른다', value: 'none' }] } },
+  { id: 'g17', age: 17, type: 'gate', node: 'n17', key: 'major', lines: ['담임이 내민 종이. 미대 입시를 하려면 이번 주에 화실에 등록해야 한다. 아니면 내년부터 이과 공대반이다. 서진은 연필을 오래 쥐고 있다.'],
+    options: [{ label: '화실에 등록한다', value: 'art', brief: '미대 화실' }, { label: '이과반에 이름을 쓴다', value: 'eng', brief: '이과 공대반' }],
+    plantOptions: { Q: [{ label: '아무것도 못 고른다', value: 'none', brief: '아무것도 못 고름' }] } },
   { id: 'f17', type: 'flinch', node: 'n17' },
 
   // 17에 아무것도 못 고른 인생 (잘못 심은 데자뷔)
-  { id: 'e0_1', type: 'card', cond: { major: 'none' }, year: 2010, lines: ['서진은 종이를 내지 못한다. 재수, 삼수. 무엇을 골라도 서른넷에 끝날 것 같아서 아무것도 시작하지 않는다.'] },
+  { id: 'e0_1', age: 18, brief: '재수, 삼수', type: 'card', cond: { major: 'none' }, year: 2010, lines: ['서진은 종이를 내지 못한다. 재수, 삼수. 무엇을 골라도 서른넷에 끝날 것 같아서 아무것도 시작하지 않는다.'] },
   { id: 'e0_2', type: 'card', cond: { major: 'none' }, year: 2026, lines: ['2026년 10월 10일. 서진은 저녁도 먹지 않고 23시가 되자마자 집을 나선다. 어디로 가야 하는지는 알고 있다.'] },
 
-  { id: 'c17_1a', type: 'card', cond: { major: 'art' }, year: 2010, lines: ['2010년 봄, 화실. 서진은 그림 일기를 쓴다. 어느 날 일기에 이렇게 적혀 있다.', '"이상한 꿈. 하얀 사무실에서 누가 서류에 도장을 찍으면서 \'10월 10일, 3층\'이라고 했다. 도장에 \'관-07\'이라고 쓰여 있었다. 관이 뭐지."'], clue: 'J' },
+  { id: 'c17_1a', age: 17, brief: '꿈속 도장 관-07', type: 'card', cond: { major: 'art' }, year: 2010, lines: ['2010년 봄, 화실. 서진은 그림 일기를 쓴다. 어느 날 일기에 이렇게 적혀 있다.', '"이상한 꿈. 하얀 사무실에서 누가 서류에 도장을 찍으면서 \'10월 10일, 3층\'이라고 했다. 도장에 \'관-07\'이라고 쓰여 있었다. 관이 뭐지."'], clue: 'J' },
   { id: 'c17_1e', type: 'card', cond: { major: 'eng' }, year: 2010, lines: ['2010년 봄, 이과반. 서진은 수학 문제집 귀퉁이에 낙서를 한다. 3이라는 숫자가 자꾸 나온다. 본인은 모른다.'] },
-  { id: 'c21_e', type: 'card', cond: { major: 'eng' }, year: 2013, lines: ['전자공작 동아리 첫 모임. 납땜 연기 사이로 2년 선배가 손을 든다. 왼쪽 눈썹에 흉터가 있다. 서진이 먼저 말한다.', ['서진', '도윤 선배죠?'], ['도윤', '어…? 나 너 처음 보는데. 누가 내 얘기 했어?'], '서진도 모른다. 그냥 알았다.'], clue: 'D' },
-  { id: 'c21_a', type: 'card', cond: { major: 'art' }, year: 2013, lines: ['대학 2학년 크로키 수업. 서진의 스케치북은 같은 얼굴로 가득하다. 만난 적 없는 남자. 왼쪽 눈썹에 흉터가 있다.', ['교수', '모델 누구야? 실제로 있는 사람 같은데.']], clue: 'E' },
+  { id: 'c21_e', age: 21, brief: '도윤을 보자마자 알아봄', type: 'card', cond: { major: 'eng' }, year: 2013, lines: ['전자공작 동아리 첫 모임. 납땜 연기 사이로 2년 선배가 손을 든다. 왼쪽 눈썹에 흉터가 있다. 서진이 먼저 말한다.', ['서진', '도윤 선배죠?'], ['도윤', '어…? 나 너 처음 보는데. 누가 내 얘기 했어?'], '서진도 모른다. 그냥 알았다.'], clue: 'D' },
+  { id: 'c21_a', age: 21, brief: '모르는 얼굴만 그림', type: 'card', cond: { major: 'art' }, year: 2013, lines: ['대학 2학년 크로키 수업. 서진의 스케치북은 같은 얼굴로 가득하다. 만난 적 없는 남자. 왼쪽 눈썹에 흉터가 있다.', ['교수', '모델 누구야? 실제로 있는 사람 같은데.']], clue: 'E' },
 
   { id: 'c24_0', type: 'card', node: 'n24', cond: { major: MAJORS }, year: 2016, lines: ['지아가 베를린 회사에 붙었다. 다음 달에 떠난다. 송별회가 끝난 밤, 둘만 남은 버스 정류장.', ['지아', '너는 나 안 가면 좋겠어, 가면 좋겠어?']] },
-  { id: 'g24', type: 'gate', node: 'n24', key: 'jia', cond: { major: MAJORS }, lines: ['서진은 대답을 고른다.'],
-    options: [{ label: '"가지 마. 너 좋아해."', value: 'confess' }, { label: '"잘 됐다. 가서 잘 살아."', value: 'silent' }] },
+  { id: 'g24', age: 24, type: 'gate', node: 'n24', key: 'jia', cond: { major: MAJORS }, lines: ['서진은 대답을 고른다.'],
+    options: [{ label: '"가지 마. 너 좋아해."', value: 'confess', brief: '지아에게 고백' }, { label: '"잘 됐다. 가서 잘 살아."', value: 'silent', brief: '지아를 보냄' }] },
   { id: 'f24', type: 'flinch', node: 'n24' },
   { id: 'c24_1c', type: 'card', cond: { jia: 'confess' }, lines: ['지아는 한참 웃다가 운다. 베를린 입사를 1년 미루기로 한다. 그 1년은 다시 오지 않는다. 지아는 서울에 남는다.'] },
   { id: 'c24_1s', type: 'card', cond: { jia: 'silent' }, lines: ['지아는 고개를 끄덕이고 버스에 탄다. 공항에는 서진만 안 나왔다.'] },
-  { id: 'c26_c', type: 'card', cond: { jia: 'confess' }, year: 2018, lines: ['둘이 사는 작은 집. 새벽에 지아가 서진을 깨운다.', ['지아', '너 또 잠꼬대 했어. \'3층, 3층\' 하던데. 3층이 뭐야?']] },
-  { id: 'c26_s', type: 'card', cond: { jia: 'silent' }, year: 2018, lines: ['새벽 4시, 서진이 베를린의 지아에게 메시지를 보낸다. 읽음 표시는 오후에야 뜬다.', '"나 가끔 살아본 적 없는 인생이 기억나. 너랑 같이 사는 집 같은 거. 이상하지."'], clue: 'F' },
+  { id: 'c26_c', age: 26, brief: '지아와 같이 삶', type: 'card', cond: { jia: 'confess' }, year: 2018, lines: ['둘이 사는 작은 집. 새벽에 지아가 서진을 깨운다.', ['지아', '너 또 잠꼬대 했어. \'3층, 3층\' 하던데. 3층이 뭐야?']] },
+  { id: 'c26_s', age: 26, brief: '새벽, 베를린에 메시지', type: 'card', cond: { jia: 'silent' }, year: 2018, lines: ['새벽 4시, 서진이 베를린의 지아에게 메시지를 보낸다. 읽음 표시는 오후에야 뜬다.', '"나 가끔 살아본 적 없는 인생이 기억나. 너랑 같이 사는 집 같은 거. 이상하지."'], clue: 'F' },
 
   { id: 'c29_0e', type: 'card', node: 'n29', cond: { major: 'eng' }, year: 2021, lines: ['도윤에게서 연락이 온다. 세움전자 시설팀에 있는데, 하드웨어팀에 자리가 났다고. 연봉이 지금보다 20% 많다.'] },
   { id: 'c29_0a', type: 'card', node: 'n29', cond: { major: 'art' }, year: 2021, lines: ['헤드헌터에게서 연락이 온다. 세움전자 디자인팀. 성수동 세움빌딩 3층이라고 한다. 서진은 "3층"에서 잠깐 말을 멈춘다.'] },
-  { id: 'g29', type: 'gate', node: 'n29', key: 'job', cond: { major: MAJORS }, lines: ['세움전자로 갈까.'],
-    options: [{ label: '간다', value: 'accept' }, { label: '지금 회사에 남는다', value: 'decline' }] },
+  { id: 'g29', age: 29, type: 'gate', node: 'n29', key: 'job', cond: { major: MAJORS }, lines: ['세움전자로 갈까.'],
+    options: [{ label: '간다', value: 'accept', brief: '세움전자로 이직' }, { label: '지금 회사에 남는다', value: 'decline', brief: '회사에 남음' }] },
   { id: 'g29b', type: 'gate', key: 'breaker', cond: { job: 'accept' }, plant: { node: 'n29', item: 'A' }, lines: ['2021년 10월 10일, 일요일. 생일인데 출시 전이라 3층에서 야근 중이다. 22시. 서진은 이유 없이 복도 배전반 쪽을 자꾸 본다.'],
     options: [{ label: '평소처럼 야근한다', value: 'no' }, { label: '오늘은 3층 차단기를 내리고 퇴근한다', value: 'yes' }] },
   { id: 'f29', type: 'flinch', node: 'n29' },
-  { id: 'c29_brk', type: 'card', cond: { breaker: 'yes' }, lines: ['서진은 3층 배전반 차단기를 내리고 퇴근한다. 왜 그랬는지는 본인도 설명하지 못한다. 그날 밤, 세움빌딩에는 아무 일도 없다.'] },
+  { id: 'c29_brk', age: 29, brief: '차단기를 내리고 퇴근', type: 'card', cond: { breaker: 'yes' }, lines: ['서진은 3층 배전반 차단기를 내리고 퇴근한다. 왜 그랬는지는 본인도 설명하지 못한다. 그날 밤, 세움빌딩에는 아무 일도 없다.'] },
   { id: 'c29_1a', type: 'card', cond: { job: 'accept', breaker: [undefined, 'no'] }, lines: ['2021년 10월 10일, 일요일. 서진의 스물아홉 번째 생일인데 출시 전이라 3층에서 혼자 야근 중이다. 23시 46분. 복도 끝 비상등 아래 누가 서 있다. 서진과 똑같은 얼굴, 똑같은 옷.'], clue: 'H' },
-  { id: 'c29_2a', type: 'card', cond: { job: 'accept', breaker: [undefined, 'no'] }, lines: ['그 사람이 입을 움직인다. 소리는 서진의 머릿속에서 난다.', '"아직 아니야. 5년 뒤에."', '23시 47분, 복도 배전반이 터진다. 서진은 연기를 마시고 쓰러졌다가 구조된다. 다친 사람은 없다.'], clue: 'L' },
-  { id: 'c29_1d', type: 'card', cond: { job: 'decline' }, lines: ['그날 밤 서진은 집에서 생일 미역국을 먹는다. 다음 날 뉴스에 성수동 세움빌딩 화재가 나온다. 서진은 이유 없이 뉴스를 세 번 돌려 본다.'] },
+  { id: 'c29_2a', age: 29, brief: '생일 밤 화재, 구조됨', type: 'card', cond: { job: 'accept', breaker: [undefined, 'no'] }, lines: ['그 사람이 입을 움직인다. 소리는 서진의 머릿속에서 난다.', '"아직 아니야. 5년 뒤에."', '23시 47분, 복도 배전반이 터진다. 서진은 연기를 마시고 쓰러졌다가 구조된다. 다친 사람은 없다.'], clue: 'L' },
+  { id: 'c29_1d', age: 29, brief: '화재 뉴스를 세 번 봄', type: 'card', cond: { job: 'decline' }, lines: ['그날 밤 서진은 집에서 생일 미역국을 먹는다. 다음 날 뉴스에 성수동 세움빌딩 화재가 나온다. 서진은 이유 없이 뉴스를 세 번 돌려 본다.'] },
 
-  { id: 'c31_d', type: 'card', cond: { job: 'decline' }, year: 2023, lines: ['세움빌딩 화재 조사 결과가 공개된다. 서진은 처음부터 끝까지 읽는다.', '"발화 2021년 10월 10일 23시 47분, 3층 복도 배전반. 외부 과부하 흔적 없음. 원인 미상."'], clue: 'A' },
-  { id: 'c31_ed', type: 'card', cond: { major: 'eng', job: 'decline' }, lines: ['도윤과 술자리. 도윤은 아직 세움전자에 있다.', ['도윤', '그 배전반, 불나기 전날 내가 점검했어. 멀쩡했어. 진짜로. 근데 아무도 안 믿어.']], clue: 'G' },
-  { id: 'c31_a', type: 'card', cond: { job: 'accept', breaker: [undefined, 'no'] }, year: 2023, lines: ['회사는 2층으로 옮겼고 3층은 닫혔다. 서진은 출근할 때마다 3층 계단참에서 잠깐 선다. 왜 서는지 모른다.'] },
-  { id: 'c31_b', type: 'card', cond: { breaker: 'yes' }, year: 2023, lines: ['3층은 평범한 사무실이다. 그래도 서진은 가끔 복도 끝 비상등 아래에서 멈춰 선다. 누가 서 있었던 것 같아서.'] },
+  { id: 'c31_d', age: 31, brief: '화재 보고서를 읽음', type: 'card', cond: { job: 'decline' }, year: 2023, lines: ['세움빌딩 화재 조사 결과가 공개된다. 서진은 처음부터 끝까지 읽는다.', '"발화 2021년 10월 10일 23시 47분, 3층 복도 배전반. 외부 과부하 흔적 없음. 원인 미상."'], clue: 'A' },
+  { id: 'c31_ed', age: 31, brief: '도윤: 배전반은 멀쩡했다', type: 'card', cond: { major: 'eng', job: 'decline' }, lines: ['도윤과 술자리. 도윤은 아직 세움전자에 있다.', ['도윤', '그 배전반, 불나기 전날 내가 점검했어. 멀쩡했어. 진짜로. 근데 아무도 안 믿어.']], clue: 'G' },
+  { id: 'c31_a', age: 31, brief: '3층 계단참에서 멈춤', type: 'card', cond: { job: 'accept', breaker: [undefined, 'no'] }, year: 2023, lines: ['회사는 2층으로 옮겼고 3층은 닫혔다. 서진은 출근할 때마다 3층 계단참에서 잠깐 선다. 왜 서는지 모른다.'] },
+  { id: 'c31_b', age: 31, brief: '불 없는 3층', type: 'card', cond: { breaker: 'yes' }, year: 2023, lines: ['3층은 평범한 사무실이다. 그래도 서진은 가끔 복도 끝 비상등 아래에서 멈춰 선다. 누가 서 있었던 것 같아서.'] },
 
   { id: 'c34_0', type: 'card', node: 'n34', cond: { major: MAJORS }, year: 2026, lines: ['2026년 10월 10일, 토요일. 서진의 서른네 번째 생일.'] },
-  { id: 'c34_1h', type: 'card', cond: { happy: true }, lines: ['지아가 끓인 미역국, 도윤이 사 온 케이크. 셋이 식탁에서 사진을 찍는다. 서진이 제일 크게 웃고 있다.', '23시 30분.', ['서진', '잠깐 바람 좀 쐬고 올게.'], '도윤은 소파에서 잠들었다. 지아는 왠지 그 말이 싫어서, 몰래 따라 나선다.'], clue: 'N' },
-  { id: 'c34_1c', type: 'card', cond: { jia: 'confess', happy: false }, lines: ['지아와 둘이 먹는 저녁. 23시 30분, 서진이 겉옷을 챙긴다.', ['서진', '금방 올게.'], '지아는 왠지 그 말이 싫어서, 몰래 따라 나선다.'] },
-  { id: 'c34_1s', type: 'card', cond: { jia: 'silent' }, lines: ['혼자 먹는 저녁. 베를린의 지아에게서 생일 축하 메시지가 와 있다. 23시 30분, 서진은 답장을 쓰다 말고 일어난다.'] },
+  { id: 'c34_1h', age: 34, brief: '지아·도윤과 생일 저녁', type: 'card', cond: { happy: true }, lines: ['지아가 끓인 미역국, 도윤이 사 온 케이크. 셋이 식탁에서 사진을 찍는다. 서진이 제일 크게 웃고 있다.', '23시 30분.', ['서진', '잠깐 바람 좀 쐬고 올게.'], '도윤은 소파에서 잠들었다. 지아는 왠지 그 말이 싫어서, 몰래 따라 나선다.'], clue: 'N' },
+  { id: 'c34_1c', age: 34, brief: '지아와 생일 저녁', type: 'card', cond: { jia: 'confess', happy: false }, lines: ['지아와 둘이 먹는 저녁. 23시 30분, 서진이 겉옷을 챙긴다.', ['서진', '금방 올게.'], '지아는 왠지 그 말이 싫어서, 몰래 따라 나선다.'] },
+  { id: 'c34_1s', age: 34, brief: '혼자 생일 저녁', type: 'card', cond: { jia: 'silent' }, lines: ['혼자 먹는 저녁. 베를린의 지아에게서 생일 축하 메시지가 와 있다. 23시 30분, 서진은 답장을 쓰다 말고 일어난다.'] },
   { id: 'c34_2', type: 'card', cond: { major: MAJORS }, lines: ['재건축을 앞둔 세움빌딩. 입구에 공고문이 붙어 있다. 서진은 공고문을 읽지 않고 계단을 오른다. 2층, 그리고 3층.'] },
 
   { id: 'g34B', type: 'gate', key: 'final', cond: { jia: 'confess' }, plant: { node: 'n34', item: 'B' }, lines: ['계단참에서 서진이 휴대폰을 꺼낸다. 오늘 밤, 지아가 아래에 있을 것 같다.'],
@@ -145,4 +145,29 @@ export const ENDING_ORDER = ['E1', 'E0', 'E2', 'E3', 'E3b', 'E5', 'E4'];
 export const LINES = {
   firstPlant: ['반 관리관', '심었네. 기록에 네 도장이 찍혀. 관-13. 수첩에 넣어 둬.'],
   wrongLink: '연결이 맞지 않는다.',
+};
+
+// 나란히 보기에서 같은 나이 줄 아래에 붙는 반 관리관 한마디
+export const COMPARE_LINE = ['반 관리관', '의뢰서는 서른넷 생일 하나만 봐. 그 앞의 줄들은 안 봐.'];
+
+// 막힐 때 반 관리관 힌트. engine.hint()가 순서대로 하나를 고른다.
+export const HINTS = {
+  firstLife: '일단 한 인생을 끝까지 살아. 빨리감기 써도 돼.',
+  connect: '수첩 봐. 이미 이을 수 있는 게 있어.',
+  art: '17살로 돌아가서 화실 쪽으로 살아 봐. 그쪽 일기가 이상해.',
+  eng: '17살로 돌아가서 이과 쪽으로 살아 봐. 동아리에 누가 있어.',
+  silent: '지아를 보낸 인생은 봤어? 서진이 새벽에 뭘 보내.',
+  confess: '지아한테 고백한 가지를 끝까지 가 봐. 마지막에 지아가 뭘 봐.',
+  decline: '이직 제안을 거절한 인생도 살아 봐. 2년 뒤에 뭐가 공개돼.',
+  accept: '세움전자로 간 인생의 스물아홉 번째 생일 밤을 봐.',
+  doyun: '이과로 가서 이직을 거절한 인생. 도윤이 술 마시고 할 말이 있대.',
+  plant: '나무에서 갈림길 하나 골라 "여기서 다시". 다른 가지에서 본 걸 심을 수 있어.',
+  fire: '불을 막아 보면 어때. 화재 기록을 스물아홉에 심어서, 세움전자로 가는 가지로.',
+  final: '그 목소리가 서진 게 아니라는 걸 서진이 안다면. 지아가 곁에 있는 가지의, 고정점 바로 앞에서.',
+  happy: '공대로 가서, 고백하고, 이직까지 한 가지가 있어. 거기 서진이 제일 크게 웃어.',
+  lonely: '혼자인 가지의 서진은 뭘 원할까. 행복했던 가지에서 본 걸 고정점 앞에 보여 줘 봐.',
+  call: '지아가 곁에 있는 가지에서, 마지막에 지아가 본 걸 고정점 앞에 심어 봐.',
+  alone: '먼저 심은 사람 얘기를 혼자인 서진한테 해 주면 어떻게 될까.',
+  none: '프롤로그의 의뢰서를 열일곱 살 서진한테 심어 봐. 결과는 장담 못 해.',
+  done: '다 봤네. 2장 서류철은 아직 안 왔어.',
 };

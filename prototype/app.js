@@ -1,6 +1,6 @@
 // 화면. 규칙은 engine.js, 대본은 data.js.
 import * as G from './engine.js';
-import { PROLOGUE, NODES, CHOICE_LABELS, CLUES, CLUE_ORDER, FRAGMENTS, ENDINGS, ENDING_ORDER, FLINCH_TEXT, TRUTH, LINES } from './data.js';
+import { PROLOGUE, NODES, CHOICE_LABELS, CLUES, CLUE_ORDER, FRAGMENTS, ENDINGS, ENDING_ORDER, FLINCH_TEXT, TRUTH, LINES, HINTS, COMPARE_LINE } from './data.js';
 
 const KEY = 'dejavu-bureau-ch1-v1';
 let state = load();
@@ -9,6 +9,8 @@ let prologueAt = 0;
 let picked = [];
 let noteMsg = '';
 let resetArmed = false;
+let cmpPick = []; // 나란히 볼 인생 id 두 개
+let hintShown = false;
 
 function load() {
   try {
@@ -20,7 +22,7 @@ function load() {
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 저장 못 해도 진행 */ }
 }
-function set(next) { state = next; save(); render(); }
+function set(next) { state = next; hintShown = false; save(); render(); }
 
 // 작은 DOM 도우미
 function h(tag, props = {}, ...kids) {
@@ -125,8 +127,52 @@ function treeView() {
   const root = G.buildTree(s);
   return [
     h('p', { class: 'hint' }, '갈림길의 "여기서 다시"를 누르면 그 지점으로 되감아 새 가지를 친다. 이때 데자뷔를 하나 심을 수 있다. 끝난 인생을 누르면 다시 읽는다.'),
+    hintBox(),
     h('ul', { class: 'tree' }, treeNode(root)),
+    ...compareView(),
   ];
+}
+
+// ---------- 막힐 때 ----------
+function hintBox() {
+  if (!hintShown) {
+    return h('div', { class: 'actions' }, h('button', { class: 'btn ghost small', onclick: () => { hintShown = true; render(); } }, '막혔다 · 반 관리관에게 묻기'));
+  }
+  return h('div', { class: 'card bureau' }, lines([['반 관리관', HINTS[G.hint(state)]]]),
+    h('button', { class: 'btn ghost small', onclick: () => { hintShown = false; render(); } }, '접기'));
+}
+
+// ---------- 나란히 보기 ----------
+function compareView() {
+  const done = state.lives.filter((l) => l.ending);
+  const out = [h('h2', {}, '나란히 보기')];
+  if (done.length < 2) {
+    out.push(h('p', { class: 'hint' }, '끝난 인생이 두 개 이상이면, 둘을 골라 같은 나이끼리 비교할 수 있다.'));
+    return out;
+  }
+  cmpPick = cmpPick.filter((id) => done.some((l) => l.id === id));
+  out.push(h('p', { class: 'hint' }, '끝난 인생 두 개를 고르면 같은 나이끼리 맞춰 놓는다. 다른 줄은 밝게 보인다.'));
+  out.push(h('div', { class: 'picks' }, done.map((l) => h('button', {
+    class: 'pick' + (cmpPick.includes(l.id) ? ' sel' : ''),
+    onclick: () => {
+      cmpPick = cmpPick.includes(l.id) ? cmpPick.filter((x) => x !== l.id) : [...cmpPick.slice(-1), l.id];
+      render();
+    },
+  }, `${l.id} · ${ENDINGS[l.ending].name}`))));
+  if (cmpPick.length !== 2) return out;
+  const [a, b] = cmpPick.map((id) => state.lives.find((l) => l.id === id));
+  const cmp = G.compareLives(a, b);
+  const cell = (arr) => h('div', { class: 'c' }, arr.length ? arr.map((t) => h('div', {}, t)) : h('span', { class: 'dim' }, '—'));
+  const plantText = (p) => (p ? `✦ ${G.itemName(p.item)} · ${NODES[p.node].age}세` : '—');
+  const grid = h('div', { class: 'cmp' },
+    h('div', { class: 'r head' }, h('div', { class: 'age' }, ''), h('div', { class: 'c' }, a.id), h('div', { class: 'c' }, b.id)),
+    (a.plant || b.plant) ? h('div', { class: 'r diff' }, h('div', { class: 'age' }, '심음'), h('div', { class: 'c' }, plantText(a.plant)), h('div', { class: 'c' }, plantText(b.plant))) : null,
+    cmp.rows.map((r) => h('div', { class: 'r' + (r.same ? '' : ' diff') }, h('div', { class: 'age' }, `${r.age}세`), cell(r.a), cell(r.b))),
+    h('div', { class: 'r end' + (a.ending === b.ending ? '' : ' diff') }, h('div', { class: 'age' }, '끝'),
+      h('div', { class: 'c' }, ENDINGS[a.ending].name), h('div', { class: 'c' }, ENDINGS[b.ending].name)));
+  out.push(grid);
+  if (a.ending === b.ending && ENDINGS[a.ending].success === false) out.push(h('div', { class: 'card bureau' }, lines([COMPARE_LINE])));
+  return out;
 }
 
 function treeNode(n) {
@@ -177,7 +223,7 @@ function openRewind({ node, prefix }) {
 // ---------- 수첩 ----------
 function noteView() {
   const s = state;
-  const out = [h('h2', {}, `단서 (${s.clues.length}/${CLUE_ORDER.length}) · 3개를 골라 잇기`)];
+  const out = [hintBox(), h('h2', {}, `단서 (${s.clues.length}/${CLUE_ORDER.length}) · 3개를 골라 잇기`)];
   const clueBtns = CLUE_ORDER.filter((id) => s.clues.includes(id)).map((id) => h('button', {
     class: 'clue' + (picked.includes(id) ? ' sel' : ''),
     onclick: () => {
@@ -212,7 +258,7 @@ function noteView() {
   out.push(h('button', { class: 'btn ghost small', onclick: () => {
     // 확인 창은 일부 화면에서 막혀 있어, 두 번 누르게 한다
     if (!resetArmed) { resetArmed = true; render(); return; }
-    resetArmed = false; prologueAt = 0; picked = []; noteMsg = '';
+    resetArmed = false; prologueAt = 0; picked = []; noteMsg = ''; cmpPick = [];
     set(G.newState());
     tab = 'life'; render();
   } }, resetArmed ? '한 번 더 누르면 나무와 수첩이 모두 지워진다' : '처음부터 다시'));
@@ -229,3 +275,10 @@ document.getElementById('tabs').addEventListener('click', (e) => {
 });
 
 render();
+
+// 폰 홈 화면에 설치했을 때 오프라인으로도 돌게 한다. 막힌 곳(일부 미리보기 화면 등)에서는 조용히 건너뛴다.
+try {
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+} catch (e) { /* 설치 기능 없이도 게임은 돈다 */ }

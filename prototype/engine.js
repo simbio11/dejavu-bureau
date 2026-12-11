@@ -1,5 +1,5 @@
 // 게임 규칙. 화면과 저장은 app.js가 맡고, 여기는 상태만 다룬다(순수 함수).
-import { STEPS, PLANT_EFFECTS, CLUES, FRAGMENTS, ENDINGS, NODES } from './data.js';
+import { STEPS, PLANT_EFFECTS, CLUES, FRAGMENTS, ENDINGS, ENDING_ORDER, NODES } from './data.js';
 
 export const NODE_ORDER = ['n17', 'n24', 'n29', 'n34'];
 const PATH_KEYS = ['major', 'jia', 'job'];
@@ -239,4 +239,61 @@ export function buildTree(state) {
     parent.leaves.push(life);
   }
   return root;
+}
+
+// ---------- 나란히 보기 ----------
+// 한 인생에서 플레이어가 본 장면을 나이별 한 줄로 줄인다.
+export function lifeRows(life) {
+  const run = runLife(life);
+  const rows = {};
+  for (const st of run.steps.slice(0, life.shown)) {
+    let text = null;
+    if (st.type === 'gate' && st.age) {
+      const opt = gateOptions(st, life).find((o) => o.value === st.chosen);
+      text = (opt && opt.brief) || st.chosenLabel;
+    } else if (st.brief) {
+      text = st.brief;
+    }
+    if (text) (rows[st.age] = rows[st.age] || []).push(text);
+  }
+  return { rows, ending: life.ending, plant: life.plant };
+}
+
+// 두 인생을 같은 나이끼리 맞춰 놓는다. same은 그 나이에 두 인생이 같았는지.
+export function compareLives(a, b) {
+  const ra = lifeRows(a);
+  const rb = lifeRows(b);
+  const ages = [...new Set([...Object.keys(ra.rows), ...Object.keys(rb.rows)].map(Number))].sort((x, y) => x - y);
+  const rows = ages.map((age) => {
+    const ta = ra.rows[age] || [];
+    const tb = rb.rows[age] || [];
+    return { age, a: ta, b: tb, same: ta.join('|') === tb.join('|') };
+  });
+  return { rows, a: ra, b: rb };
+}
+
+// ---------- 막힐 때 힌트 ----------
+// 지금 상태에서 반 관리관이 할 한마디의 열쇠(data.js HINTS)를 고른다.
+export function hint(state) {
+  const has = (id) => state.clues.includes(id);
+  const seen = (e) => state.endings.includes(e);
+  if (!state.lives.some((l) => l.ending)) return 'firstLife';
+  for (const [fid, f] of Object.entries(FRAGMENTS)) {
+    if (!state.fragments.includes(fid) && f.clues.every(has)) return 'connect';
+  }
+  if (!has('J') || !has('E')) return 'art';
+  if (!has('D')) return 'eng';
+  if (!has('F')) return 'silent';
+  if (!has('B')) return 'confess';
+  if (!has('A')) return 'decline';
+  if (!has('H') || !has('L')) return 'accept';
+  if (!has('G')) return 'doyun';
+  if (state.plantsMade === 0) return 'plant';
+  if (!has('I')) return 'fire';
+  if (!seen('E4')) return 'final';
+  if (!seen('E5')) return has('N') ? 'lonely' : 'happy';
+  if (!seen('E3')) return 'call';
+  if (!seen('E3b')) return 'alone';
+  if (!seen('E0')) return 'none';
+  return ENDING_ORDER.every(seen) ? 'done' : 'none';
 }
